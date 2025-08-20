@@ -1,0 +1,55 @@
+ Full-Stack Assignment: E-Commerce Analytics Mini-Platform
+You are required to build a small e-commerce analytics platform that demonstrates end-toend skills in MongoDB, Node.js with Express, React with hooks, secure authentication 
+using access and refresh tokens, JavaScript fundamentals, and Dockerization.
+The application should consist of three parts: a backend service, a frontend service, and a 
+MongoDB database, all running through a docker-compose setup.
+For the database and schema design, create collections for users, products, orders, and 
+reviews. The user schema should support roles (admin and customer), hashed passwords, 
+and an array of refresh tokens. Products must store title, category, price, stock, and 
+timestamps. Orders should include the user reference, an array of items with product 
+reference, quantity, unit price, and status. Reviews should store product reference, user 
+reference, rating, comment, and created date. Make careful choices between embedding 
+and referencing, add useful indexes for queries, and include at least one virtual, one static 
+method, and one instance method in each important model.
+Authentication must be implemented with short-lived access tokens and long-lived refresh 
+tokens. On login, issue both tokens, store refresh tokens in the database, and set them as 
+httpOnly cookies. Provide endpoints for login, refreshing the access token, and logout (which 
+should remove refresh tokens). All protected routes must validate the access token with 
+middleware.
+The backend should follow a clean structure with models, controllers, routes, middlewares, 
+and services. Implement middlewares for authentication, validation, request logging, 
+centralized error handling, and pagination. Controllers should cover product listing with 
+filters and pagination, order creation and retrieval, review posting (one review per user per 
+product), and status updates. Additionally, you must implement an analytics module
+available only to admins that uses MongoDB aggregation pipelines to calculate: top 
+products by revenue and units sold, sales by category, average order value by month, repeat 
+customers with more than one order, and product ratings with histogram output.
+The frontend, built in React, should provide a login page and a dashboard. The dashboard 
+must display top products with date filtering, sales by category with percentage shares, 
+monthly AOV with refresh functionality, product ratings in a histogram, and an order 
+creation form. All data fetching should go through a custom Axios instance that injects the 
+access token into headers and automatically handles token refresh when receiving a 401 
+Unauthorized response. Write a useApi custom hook to manage loading, error, and retry 
+states, and another custom hook useDebounce to support debounced search in the product 
+list. Logout should clear refresh tokens and return the app to an unauthenticated state. 
+React hooks like useEffect, useMemo, and useCallback should be used appropriately to 
+manage state and performance.
+To demonstrate JavaScript fundamentals, implement utility functions such as debounce, 
+deepClone, groupBy, compose, retry, and uniqueBy. Also include array processing exercises 
+to compute total revenue, top customers by spend, and frequently sold products. Add unit 
+tests (Jest or Vitest) to validate the correctness of these utilities.
+The project must be fully dockerized. Provide a docker-compose.yml that spins up 
+MongoDB, the backend service, and the frontend service. The backend should connect to 
+MongoDB using a container network, and the frontend should communicate with the 
+backend container. Each service should have its own Dockerfile. Include a seed script with 
+JSON sample data for users, products, orders, and reviews that can be loaded into 
+MongoDB.
+Deliverables should be pushed to a GitHub repository with clear README instructions. The 
+README must explain how to set up and run the project with Docker, describe schema 
+design and index choices, and provide API documentation with sample requests and 
+responses. All tests must run successfully with npm test.
+Evaluation will be based on schema design and indexing, model methods and virtuals, 
+correctness of the refresh token authentication flow, quality of controllers and middlewares, 
+efficiency of aggregation pipelines, frontend implementation with hooks and Axios instance, 
+JavaScript utilities and tests, and completeness of Dockerization. Bonus points will be 
+awarded for extras like caching, rate limiting, CI/CD setup, or API documentation tooling.
